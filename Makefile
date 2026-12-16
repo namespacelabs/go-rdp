@@ -4,7 +4,7 @@
 .DEFAULT_GOAL := help
 BINARY_NAME=go-rdp
 BUILD_DIR=bin
-GO_VERSION=1.24
+GO_VERSION=1.26.0
 LINTER=golangci-lint
 GOSEC=gosec
 GOSEC_EXCLUDES?=G115,G602,G503
@@ -27,11 +27,11 @@ deps: ## Install Go and tooling dependencies
 	go mod verify
 	@if ! command -v $(LINTER) >/dev/null 2>&1; then \
 		echo "Installing $(LINTER)..."; \
-		GOBIN=$$(go env GOPATH)/bin go install github.com/golangci/golangci-lint/cmd/golangci-lint@v1.64.8; \
+		GOBIN=$$(go env GOPATH)/bin go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0; \
 	fi
 	@if ! command -v $(GOSEC) >/dev/null 2>&1; then \
 		echo "Installing $(GOSEC)..."; \
-		GOBIN=$$(go env GOPATH)/bin go install github.com/securego/gosec/v2/cmd/gosec@v2.22.9; \
+		GOBIN=$$(go env GOPATH)/bin go install github.com/securego/gosec/v2/cmd/gosec@v2.30.0; \
 	fi
 
 # Code quality checks

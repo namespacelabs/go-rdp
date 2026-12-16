@@ -221,9 +221,9 @@ func corsMiddleware(next http.Handler, allowedOrigins []string) http.Handler {
 		origin := r.Header.Get("Origin")
 		if origin != "" {
 			if len(allowedOrigins) == 0 {
-				log.Printf("CORS: allowing origin %q without allowlist (dev mode)", origin)
+				log.Printf("CORS: allowing origin %q without allowlist (dev mode)", origin) // #nosec G706 -- %q escapes control characters in the Origin header.
 			} else {
-				log.Printf("CORS: allowing origin %q without strict allowlist enforcement (proxy mode)", origin)
+				log.Printf("CORS: allowing origin %q without strict allowlist enforcement (proxy mode)", origin) // #nosec G706 -- %q escapes control characters in the Origin header.
 			}
 		}
 		if isOriginAllowed(origin, allowedOrigins, r.Host) {

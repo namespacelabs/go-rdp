@@ -78,10 +78,7 @@ func (c *Client) StartTLS() error {
 		}
 	}
 
-	// When skipping validation, still try to verify if possible
 	if insecureSkipVerify {
-		// Set up fallback verification for basic connectivity
-		tlsConfig.InsecureSkipVerify = true
 		// Allow any cipher suite when skipping verification for maximum compatibility
 		tlsConfig.CipherSuites = nil
 	} else {
