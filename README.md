@@ -34,8 +34,8 @@ docker-compose up -d
 ### Building from Source
 
 **Prerequisites:**
-- Go 1.21+
-- TinyGo 0.34+ (for WASM)
+- Go 1.26.0+
+- TinyGo 0.45.0 (for WASM)
 - Node.js 18+ (for JS bundling)
 
 ```bash
